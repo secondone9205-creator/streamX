@@ -1,0 +1,75 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id            String         @id @default(uuid())
+  email         String         @unique
+  password      String
+  name          String
+  role          String         @default("user")
+  createdAt     DateTime       @default(now())
+  videos        Video[]
+  watchHistory  WatchHistory[]
+  watchlist     Watchlist[]
+}
+
+model Video {
+  id            String         @id @default(uuid())
+  title         String
+  creator       String
+  category      String
+  thumbnailUrl  String
+  videoUrl      String
+  description   String
+  views         Int            @default(0)
+  duration      Int?
+  updatedAt     DateTime       @updatedAt
+  userId        String?
+  user          User?          @relation(fields: [userId], references: [id])
+  isCustom      Boolean        @default(false)
+  createdAt     DateTime       @default(now())
+  watchHistory  WatchHistory[]
+  watchlist     Watchlist[]
+}
+
+model WatchHistory {
+  id        String   @id @default(uuid())
+  userId    String
+  videoId   String
+  timestamp Float
+  duration  Float
+  percent   Int
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id])
+  video     Video    @relation(fields: [videoId], references: [id])
+
+  @@unique([userId, videoId])
+}
+
+model Watchlist {
+  userId    String
+  videoId   String
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id])
+  video     Video    @relation(fields: [videoId], references: [id])
+
+  @@id([userId, videoId])
+}
+
+model CreatorProfile {
+  id           String   @id @default(uuid())
+  name         String
+  nameKey      String   @unique
+  avatarUrl    String?
+  avatarFocusX Float    @default(50)
+  avatarFocusY Float    @default(50)
+  updatedBy    String?
+  updatedAt    DateTime @updatedAt
+  createdAt    DateTime @default(now())
+}

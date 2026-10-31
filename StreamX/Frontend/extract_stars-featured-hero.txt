@@ -1,0 +1,74 @@
+            <!-- Stars Page -->
+            <section id="stars-page-section" class="stars-page hidden">
+                <div id="stars-featured-hero" class="stars-featured-hero">
+                    <div id="stars-featured-bg" class="stars-featured-bg"></div>
+                    <div class="stars-featured-overlay"></div>
+                    <button type="button" id="stars-back-btn" class="stars-back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Browse
+                    </button>
+                    <div class="stars-featured-content">
+                        <span class="stars-featured-kicker"><i class="fas fa-star"></i> Featured Star</span>
+                        <h1 id="stars-featured-name" class="stars-featured-name"></h1>
+                        <div id="stars-featured-stats" class="stars-featured-stats"></div>
+                        <p class="stars-featured-desc">Discover premium creators and explore their full collections on StreamX.</p>
+                        <div class="stars-featured-actions">
+                            <button type="button" id="stars-featured-profile-btn" class="stars-btn-primary">
+                                <i class="fas fa-user"></i> View Profile
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stars-body">
+                    <div id="stars-stats-bar" class="stars-stats-bar"></div>
+
+                    <div class="stars-toolbar">
+                        <div class="stars-search-wrap">
+                            <i class="fas fa-search" aria-hidden="true"></i>
+                            <input id="stars-search-input" type="search" placeholder="Search creators..." autocomplete="off" aria-label="Search creators">
+                        </div>
+                        <div class="stars-sort-pills" role="tablist" aria-label="Sort creators">
+                            <button type="button" class="stars-sort-pill active" data-sort="az">A–Z</button>
+                            <button type="button" class="stars-sort-pill" data-sort="trending">Most Videos</button>
+                        </div>
+                    </div>
+
+                    <div class="stars-controls">
+                        <div id="stars-alphabet-bar" class="stars-alphabet-bar" role="tablist" aria-label="Filter by letter"></div>
+                        <select id="stars-letter-filter" class="stars-letter-filter" aria-label="Filter creators by letter">
+                            <option value="All">All (A–Z)</option>
+                        </select>
+                    </div>
+
+                    <section class="stars-row-section">
+                        <div class="stars-row-header">
+                            <h2 class="stars-row-title">Trending This Week</h2>
+                            <div class="stars-row-nav">
+                                <button type="button" class="stars-row-arrow" data-track="stars-trending-row" data-dir="-1" aria-label="Scroll trending left"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="stars-row-arrow" data-track="stars-trending-row" data-dir="1" aria-label="Scroll trending right"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div id="stars-trending-row" class="stars-row-track"></div>
+                    </section>
+
+                    <section class="stars-row-section">
+                        <div class="stars-row-header">
+                            <h2 class="stars-row-title">Recently Added</h2>
+                            <div class="stars-row-nav">
+                                <button type="button" class="stars-row-arrow" data-track="stars-recent-row" data-dir="-1" aria-label="Scroll recent left"><i class="fas fa-chevron-left"></i></button>
+                                <button type="button" class="stars-row-arrow" data-track="stars-recent-row" data-dir="1" aria-label="Scroll recent right"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </div>
+                        <div id="stars-recent-row" class="stars-row-track stars-row-track-circles"></div>
+                    </section>
+
+                    <section class="stars-all-section">
+                        <div class="stars-row-header">
+                            <h2 class="stars-row-title">All Creators</h2>
+                            <p id="stars-count-label" class="stars-count-label"></p>
+                        </div>
+                        <div id="stars-creator-list" class="stars-creator-list"></div>
+                        <div id="stars-pagination-controls" class="stars-pagination hidden" aria-label="Creator pages"></div>
+                    </section>
+                </div>
+            </section>

@@ -1,0 +1,60 @@
+        </div>
+    </main>
+    </div><!-- /app-shell -->
+
+    <!-- Continue Watching - View All Modal -->
+    <div id="continue-all-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content continue-all-content">
+            <button class="modal-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="continue-all-header">
+                <h2>Continue Watching</h2>
+                <p>Pick up right where you left off.</p>
+            </div>
+            <div class="video-grid" id="continue-all-grid"></div>
+        </div>
+    </div>
+
+    <!-- Creator Avatar Upload Panel -->
+    <div id="avatar-upload-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content avatar-upload-content">
+            <button class="modal-close" id="avatar-panel-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="avatar-upload-header">
+                <h2>Profile Photo</h2>
+                <p>Upload an image or paste a link — Google Drive links work too.</p>
+            </div>
+            <div class="avatar-upload-body">
+                <div class="avatar-preview-wrap">
+                    <div id="avatar-preview" class="avatar-preview">
+                        <div class="avatar-preview-placeholder"><i class="fas fa-user"></i></div>
+                    </div>
+                </div>
+                <div class="avatar-upload-tabs">
+                    <button type="button" class="avatar-tab active" data-tab="file"><i class="fas fa-upload"></i> Upload File</button>
+                    <button type="button" class="avatar-tab" data-tab="url"><i class="fas fa-link"></i> Image URL</button>
+                </div>
+                <div class="avatar-tab-panel active" data-panel="file">
+                    <label class="avatar-dropzone" id="avatar-dropzone">
+                        <input type="file" id="avatar-panel-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Click or drag an image here</span>
+                        <small>PNG, JPG, WEBP up to 5MB</small>
+                    </label>
+                </div>
+                <div class="avatar-tab-panel" data-panel="url">
+                    <div class="form-group">
+                        <label for="avatar-url-input">Image URL</label>
+                        <input type="url" id="avatar-url-input" placeholder="https://... or Google Drive link">
+                        <small class="field-hint">Supports direct image links and Google Drive share links</small>
+                    </div>
+                </div>
+            </div>
+            <div class="avatar-upload-actions">
+                <button type="button" class="btn-secondary" id="avatar-panel-cancel">Cancel</button>
+                <button type="button" class="btn-primary" id="avatar-panel-save">Save Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Video Player -->

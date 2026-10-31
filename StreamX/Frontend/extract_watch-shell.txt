@@ -1,0 +1,36 @@
+            <!-- Watch Page (replaces video modal) -->
+            <section id="watch-page-section" class="watch-page hidden">
+                <div class="watch-shell">
+                    <div class="watch-page-toolbar">
+                        <button type="button" id="watch-back-btn" class="watch-back-btn">
+                            <i class="fas fa-arrow-left"></i> Back to Browse
+                        </button>
+                    </div>
+                    <div class="watch-layout">
+                        <div class="watch-main">
+                            <div class="watch-player-wrap">
+                                <div id="watch-player-container" class="watch-player-container player-container"></div>
+                            </div>
+                            <div id="watch-creator-strip" class="watch-creator-strip hidden"></div>
+                            <div class="watch-details">
+                                <div class="details-header">
+                                    <h2 id="watch-title"></h2>
+                                    <span id="watch-category" class="category-badge"></span>
+                                </div>
+                                <div class="video-meta">
+                                    <span id="watch-views"><i class="fas fa-eye"></i> 0 views</span>
+                                    <span id="watch-duration"><i class="fas fa-clock"></i> --:--</span>
+                                </div>
+                                <p id="watch-description"></p>
+                            </div>
+                        </div>
+                        <aside class="watch-sidebar">
+                            <div class="watch-sidebar-header">
+                                <h3 class="related-title">Up Next</h3>
+                                <span class="watch-sidebar-label">Recommendations</span>
+                            </div>
+                            <div class="watch-related-list" id="watch-related-grid"></div>
+                        </aside>
+                    </div>
+                </div>
+            </section>

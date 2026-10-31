@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="/src/style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>StreamX | Premium Video Streaming</title>
+    <link rel="icon" href="/favicon.ico" sizes="any">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+</head>
+<body class="content-focus">
+    <!-- Login Home (required before app access) -->
+    <div id="login-home" class="auth-gate">
+        <div class="auth-gate-bg"></div>
+        <div class="auth-gate-card">
+            <div class="auth-gate-brand">
+                <span class="logo-icon"><i class="fas fa-play-circle"></i></span>
+                <h1>Stream<span class="highlight">X</span></h1>
+                <p>Premium video streaming. Sign in to continue.</p>
+            </div>
+            <form id="home-login-form" class="auth-gate-form">
+                <div class="form-group">
+                    <label for="home-login-email">Email Address</label>
+                    <input type="email" id="home-login-email" placeholder="email@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="home-login-password">Password</label>
+                    <input type="password" id="home-login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary auth-gate-submit">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Page (route-only: /register) -->
+    <div id="register-page" class="auth-gate hidden">
+        <div class="auth-gate-bg"></div>
+        <div class="auth-gate-card">
+            <div class="auth-gate-brand">
+                <span class="logo-icon"><i class="fas fa-play-circle"></i></span>
+                <h1>Create Account</h1>
+                <p>Join StreamX and start watching.</p>
+            </div>
+            <form id="home-register-form" class="auth-gate-form">
+                <div class="form-group">
+                    <label for="home-reg-name">Full Name</label>
+                    <input type="text" id="home-reg-name" placeholder="John Doe" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="home-reg-email">Email Address</label>
+                    <input type="email" id="home-reg-email" placeholder="email@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="home-reg-password">Password</label>
+                    <input type="password" id="home-reg-password" placeholder="••••••••" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-primary auth-gate-submit">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <a href="/" class="auth-gate-back-link"><i class="fas fa-arrow-left"></i> Back to Sign In</a>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-shell" class="hidden">
+    <header class="header">
+        <div class="header-container">
+            <div class="header-start">
+                <button type="button" id="watch-header-back-btn" class="watch-header-back-btn" hidden aria-label="Back to previous page" title="Back (Alt + Left)">
+                    <i class="fas fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+                <button type="button" id="nav-stars-btn" class="nav-stars-btn" title="All creators A–Z">
+                    <span class="nav-stars-btn-icon"><i class="fas fa-star"></i></span>
+                    <span class="nav-stars-btn-label">Stars</span>
+                </button>
+                <div class="logo">
+                    <span class="logo-icon"><i class="fas fa-play-circle"></i></span>
+                    <span class="logo-text">Stream<span class="highlight">X</span></span>
+                </div>
+            </div>
+
+            <div class="search-container">
+                <i class="fas fa-search"></i>
+                <input type="text" id="search-input" placeholder="Search titles, creators, or genres..." autocomplete="off" aria-autocomplete="list" aria-expanded="false">
+                <div id="search-suggestions" class="search-suggestions hidden"></div>
+            </div>
+
+            <div class="header-actions">
+                <button id="mobile-nav-backdrop" class="mobile-nav-backdrop" aria-label="Close navigation menu" tabindex="-1"></button>
+                <nav class="header-nav" id="header-nav">
+                    <button id="nav-explore" class="nav-btn active"><i class="fas fa-home"></i> Explore</button>
+                    <button id="nav-favorites" class="nav-btn"><i class="fas fa-heart"></i> Favorites</button>
+                    <button id="multi-watch-open-btn" class="nav-btn multi-watch-nav-btn"><i class="fas fa-table-cells-large"></i> Multi-watch</button>
+                    <button id="nav-upload" class="nav-btn btn-upload"><i class="fas fa-plus"></i> Upload Video</button>
+                    <div id="user-auth-container" class="user-auth-container">
+                        <!-- Dynamic Auth Content -->
+                    </div>
+                </nav>
+                <button id="hamburger-menu" class="hamburger-menu" aria-label="Open navigation menu" aria-controls="header-nav" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <!-- Hero Banner -->
+        <section id="hero-section" class="hero">
+            <div class="hero-overlay"></div>
+            <div class="hero-layout">
+                <div class="hero-content">
+                    <h1 id="hero-title"></h1>
+                    <p id="hero-description"></p>
+                    <div class="hero-btns">
+                        <button id="hero-play-btn" class="btn-primary"><i class="fas fa-play"></i> Watch Now</button>
+                        <button id="hero-watch-later-btn" class="btn-secondary"><i class="fas fa-plus"></i> Add to List</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Filter Navigation -->
+        <section class="filters-navigation">
+            <div class="category-filters" id="category-filters">
+                <button class="filter-btn active" data-category="All">All Content</button>
+                <button class="filter-btn" data-category="Trending">Trending</button>
+                <button class="filter-btn" data-category="Most Viewed">Most Viewed</button>
+                <button class="filter-btn" data-category="Top Rated">Top Rated</button>
+                <button class="filter-btn" data-category="Newest">Newest</button>
+                <button class="filter-btn" data-category="Recommended">Recommended</button>
+            </div>
+        </section>
+
+        <!-- Content Sections -->
+        <div class="content-wrapper">
+            <!-- Continue Watching -->
+            <section id="continue-watching-section" class="section-container hidden">
+                <button type="button" id="continue-all-btn" class="section-action-btn continue-watching-page-btn">
+                    <i class="fas fa-clock"></i> Continue Watching <i class="fas fa-arrow-right"></i>
+                </button>
+            </section>
+
+            <section id="creator-profile-section" class="creator-profile-section hidden"></section>
+            <input type="file" id="creator-avatar-input" class="hidden" accept="image/png,image/jpeg,image/webp,image/gif">
+
+            <section id="continue-watching-page-section" class="continue-watching-page hidden">
+                <div class="continue-watching-page-header">
+                    <button type="button" id="continue-watching-back-btn" class="stars-back-btn">
+                        <i class="fas fa-arrow-left"></i> Back to Browse
+                    </button>
+                    <div>
+                        <h1>Continue Watching</h1>
+                        <p>Pick up right where you left off.</p>
+                    </div>
+                </div>
+                <div id="continue-watching-page-empty" class="continue-watching-empty hidden">
+                    <i class="fas fa-clock"></i>
+                    <h2>Nothing to continue yet</h2>
+                    <p>Start watching a video and it will appear here.</p>
+                </div>
+                <div class="video-grid" id="continue-watching-page-grid"></div>
+            </section>
+
+            <!-- Stars Page -->
+            <section id="stars-page-section" class="stars-page hidden">
+                <div class="stars-shell">
+                    <div class="stars-head">
+                        <button type="button" id="stars-back-btn" class="stars-back-btn">
+                            <i class="fas fa-arrow-left"></i> Back to Browse
+                        </button>
+                        <div class="stars-head-text">
+                            <h1 class="stars-title">Stars</h1>
+                            <p class="stars-subtitle">Browse all creators alphabetically</p>
+                        </div>
+                        <p id="stars-count-label" class="stars-count-label"></p>
+                    </div>
+
+                    <div class="stars-controls">
+                        <span class="stars-filter-label">Filter</span>
+                        <div id="stars-alphabet-bar" class="stars-alphabet-bar" role="tablist" aria-label="Filter by letter"></div>
+                        <select id="stars-letter-filter" class="stars-letter-filter" aria-label="Filter creators by letter">
+                            <option value="All">All (A–Z)</option>
+                        </select>
+                    </div>
+
+                    <div id="stars-creator-list" class="stars-creator-list"></div>
+                    <div id="stars-pagination-controls" class="stars-pagination hidden" aria-label="Creator pages"></div>
+                </div>
+            </section>
+
+            <!-- Watch Page (replaces video modal) -->
+            <section id="watch-page-section" class="watch-page hidden">
+                <div class="watch-shell">
+                    <div class="watch-layout">
+                        <div class="watch-main">
+                            <div class="watch-player-wrap">
+                                <div id="watch-player-container" class="watch-player-container player-container"></div>
+                            </div>
+                            <div id="watch-creator-strip" class="watch-creator-strip hidden"></div>
+                            <div class="watch-details">
+                                <div class="watch-status"><span></span> Now Playing</div>
+                                <div class="details-header">
+                                    <div class="watch-title-group">
+                                        <h2 id="watch-title"></h2>
+                                        <div class="video-meta">
+                                            <span id="watch-views"><i class="fas fa-eye"></i> 0 views</span>
+                                            <span id="watch-duration"><i class="fas fa-clock"></i> --:--</span>
+                                        </div>
+                                    </div>
+                                    <span id="watch-category" class="category-badge"></span>
+                                </div>
+                                <div class="watch-description-wrap">
+                                    <p id="watch-description"></p>
+                                    <button type="button" id="watch-description-toggle" class="watch-description-toggle" aria-controls="watch-description" aria-expanded="false" hidden>Show more</button>
+                                </div>
+                            </div>
+                        </div>
+                        <aside class="watch-sidebar">
+                            <div class="watch-sidebar-header">
+                                <h3 class="related-title">Up Next</h3>
+                                <span class="watch-sidebar-label">Recommendations</span>
+                            </div>
+                            <div class="watch-related-list" id="watch-related-grid"></div>
+                        </aside>
+                    </div>
+                </div>
+            </section>
+
+            <section id="main-videos-section" class="section-container">
+                <div class="section-heading-row">
+                    <h2 class="section-title" id="main-section-title">Explore All</h2>
+                    <div id="video-sort-controls" class="video-sort-controls" aria-label="Sort videos"></div>
+                </div>
+                <div class="video-grid" id="video-grid"></div>
+                <div id="pagination-controls" class="pagination-controls"></div>
+            </section>
+        </div>
+    </main>
+    </div><!-- /app-shell -->
+
+    <div id="page-jump-modal" class="page-jump-modal hidden" role="dialog" aria-modal="true" aria-labelledby="page-jump-title">
+        <div class="page-jump-modal-backdrop"></div>
+        <form id="page-jump-dialog-form" class="page-jump-dialog-card">
+            <button type="button" id="page-jump-close" class="page-jump-close" aria-label="Close page jump"><i class="fas fa-times"></i></button>
+            <span class="page-jump-eyebrow">Navigation</span>
+            <h2 id="page-jump-title">Go to page</h2>
+            <p id="page-jump-help">Enter a page number.</p>
+            <input id="page-jump-dialog-input" type="text" inputmode="numeric" pattern="[0-9]*" autocomplete="off" placeholder="Page number" aria-describedby="page-jump-help">
+            <button type="submit" class="page-jump-dialog-submit">Go to page <i class="fas fa-arrow-right"></i></button>
+        </form>
+    </div>
+
+    <!-- Continue Watching - View All Modal -->
+    <div id="continue-all-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content continue-all-content">
+            <button class="modal-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="continue-all-header">
+                <h2>Continue Watching</h2>
+                <p>Pick up right where you left off.</p>
+            </div>
+            <div class="video-grid" id="continue-all-grid"></div>
+        </div>
+    </div>
+
+    <!-- Multi-watch Video Picker -->
+    <div id="multi-watch-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="multi-watch-modal-title">
+        <div class="modal-overlay"></div>
+        <section class="modal-content multi-watch-modal-content">
+            <button type="button" class="modal-close" id="multi-watch-close-btn" data-tooltip="Close" aria-label="Close multi-watch picker"><i class="fas fa-times"></i></button>
+            <header class="multi-watch-modal-header">
+                <p class="multi-watch-eyebrow"><i class="fas fa-table-cells-large"></i> Your selection</p>
+                <h2 id="multi-watch-modal-title">Choose videos to watch together</h2>
+                <p>Choose exactly the number of videos you want on screen. Nothing is added automatically.</p>
+            </header>
+            <div class="multi-watch-picker-controls">
+                <label for="multi-watch-count-select">Screen layout</label>
+                <select id="multi-watch-count-select">
+                    <option value="2">2 videos</option>
+                    <option value="3">3 videos</option>
+                    <option value="4">4 videos</option>
+                </select>
+                <label class="multi-watch-filter-label" for="multi-watch-filter-input">Find a video</label>
+                <input id="multi-watch-filter-input" type="search" placeholder="Search title or creator" autocomplete="off">
+                <span id="multi-watch-selection-status" class="multi-watch-selection-status" aria-live="polite">Select 2 videos</span>
+            </div>
+            <div id="multi-watch-picker-grid" class="multi-watch-picker-grid" aria-live="polite"></div>
+            <footer class="multi-watch-modal-footer">
+                <button type="button" id="multi-watch-cancel-btn" class="btn-secondary">Cancel</button>
+                <button type="button" id="multi-watch-start-btn" class="btn-primary" disabled><i class="fas fa-play"></i> Start multi-watch</button>
+            </footer>
+        </section>
+    </div>
+
+    <!-- Creator Avatar Upload Panel -->
+    <div id="avatar-upload-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content avatar-upload-content">
+            <button class="modal-close" id="avatar-panel-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="avatar-upload-header">
+                <h2>Profile Photo</h2>
+                <p>Upload an image or paste a link — Google Drive links work too. Click the photo to choose the face area for circular badges.</p>
+            </div>
+            <div class="avatar-upload-body">
+                <div class="avatar-preview-layout">
+                    <div class="avatar-preview-stage">
+                        <p class="avatar-stage-label">Full photo — click to set face center</p>
+                        <div id="avatar-preview-frame" class="avatar-preview-frame">
+                            <div id="avatar-preview" class="avatar-preview">
+                                <div class="avatar-preview-placeholder"><i class="fas fa-user"></i></div>
+                            </div>
+                            <span id="avatar-focus-marker" class="avatar-focus-marker hidden" aria-hidden="true"></span>
+                        </div>
+                    </div>
+                    <div class="avatar-circle-preview-stage">
+                        <p class="avatar-stage-label">Circle badge preview</p>
+                        <div id="avatar-circle-preview" class="avatar-circle-preview">
+                            <div class="avatar-preview-placeholder"><i class="fas fa-user"></i></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="avatar-upload-tabs">
+                    <button type="button" class="avatar-tab active" data-tab="file"><i class="fas fa-upload"></i> Upload File</button>
+                    <button type="button" class="avatar-tab" data-tab="url"><i class="fas fa-link"></i> Image URL</button>
+                </div>
+                <div class="avatar-tab-panel active" data-panel="file">
+                    <label class="avatar-dropzone" id="avatar-dropzone">
+                        <input type="file" id="avatar-panel-file" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+                        <i class="fas fa-cloud-upload-alt"></i>
+                        <span>Click or drag an image here</span>
+                        <small>PNG, JPG, WEBP up to 5MB</small>
+                    </label>
+                </div>
+                <div class="avatar-tab-panel" data-panel="url">
+                    <div class="form-group">
+                        <label for="avatar-url-input">Image URL</label>
+                        <input type="url" id="avatar-url-input" placeholder="https://... or Google Drive link">
+                        <small class="field-hint">Supports direct image links and Google Drive share links</small>
+                    </div>
+                </div>
+            </div>
+            <div class="avatar-upload-actions">
+                <button type="button" class="btn-secondary" id="avatar-panel-cancel">Cancel</button>
+                <button type="button" class="btn-primary" id="avatar-panel-save">Save Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Creator Profile Photo Preview -->
+    <div id="creator-photo-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="creator-photo-modal-title">
+        <div class="modal-overlay"></div>
+        <div class="modal-content creator-photo-modal-content">
+            <button type="button" class="modal-close" id="creator-photo-modal-close" data-tooltip="Close" aria-label="Close profile photo preview"><i class="fas fa-times"></i></button>
+            <div id="creator-photo-modal-media" class="creator-photo-modal-media">
+                <img id="creator-photo-modal-backdrop" class="creator-photo-modal-backdrop" src="" alt="" aria-hidden="true">
+                <img id="creator-photo-modal-image" class="creator-photo-modal-image" src="" alt="">
+            </div>
+            <button type="button" id="creator-photo-modal-title" class="creator-photo-modal-title" title="Open creator profile"></button>
+            <button type="button" id="creator-photo-modal-profile-btn" class="creator-photo-modal-profile-btn"><i class="fas fa-user"></i> Go to Profile</button>
+        </div>
+    </div>
+
+    <!-- Modal Video Player -->
+    <div id="video-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" data-tooltip="Back to Home"><i class="fas fa-times"></i></button>
+            <div class="player-container">
+                <!-- Video or Iframe injected dynamically -->
+            </div>
+            <div class="video-details">
+                <div id="modal-creator-panel" class="modal-creator-panel"></div>
+                <div class="details-header">
+                    <h2 id="modal-title"></h2>
+                    <span id="modal-category" class="category-badge"></span>
+                </div>
+                <div class="video-meta">
+                    <span id="modal-views"><i class="fas fa-eye"></i> 0 views</span>
+                    <span id="modal-duration"><i class="fas fa-clock"></i> --:--</span>
+                </div>
+                <p id="modal-description"></p>
+
+                <div class="related-videos-container">
+                    <h3 class="related-title">You May Also Like</h3>
+                    <div class="related-grid" id="related-grid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Upload Video Modal -->
+    <div id="upload-modal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="upload-modal-title">
+        <div class="modal-overlay"></div>
+        <div class="modal-content upload-content">
+            <button class="modal-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="upload-form-container">
+                <div class="upload-header">
+                    <h2 id="upload-modal-title">Upload Video</h2>
+                    <p>Share your creative work with the world</p>
+                </div>
+                <form id="upload-form">
+                    <input type="hidden" id="upload-id">
+                    <div class="upload-grid">
+                        <div class="form-group full-width">
+                            <label for="upload-title">Video Title</label>
+                            <input type="text" id="upload-title" placeholder="Enter a catchy title" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="upload-creator-input">Creator Name(s)</label>
+                            <div id="upload-creator-field" class="creator-tag-field">
+                                <div id="upload-creator-tags" class="creator-tags"></div>
+                                <input type="text" id="upload-creator-input" placeholder="Type name and press Enter" autocomplete="off" aria-autocomplete="list" aria-expanded="false">
+                            </div>
+                            <div id="creator-suggestions" class="creator-suggestions hidden"></div>
+                            <input type="hidden" id="upload-creator">
+                        </div>
+                        <div class="form-group">
+                            <label for="upload-category">Category</label>
+                            <select id="upload-category" required>
+                                <option value="Glow">Glow</option>
+                                <option value="Blow">Blow</option>
+                                <option value="Low">Low</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="upload-thumbnail">Thumbnail URL</label>
+                            <input type="url" id="upload-thumbnail" placeholder="https://images.com/thumb.jpg" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="upload-url">Video Source URL</label>
+                            <input type="url" id="upload-url" placeholder="https://assets.mixkit.co/.../video.mp4" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="upload-duration">Duration (optional)</label>
+                            <input type="text" id="upload-duration" placeholder="12:34 or 754 seconds" inputmode="numeric">
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="upload-description">Description</label>
+                            <textarea id="upload-description" rows="4" placeholder="Tell us about your video..." required></textarea>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-upload">Cancel</button>
+                        <button type="submit" class="btn-primary" id="save-upload">Save Video</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    <div id="delete-modal" class="delete-modal hidden">
+        <div class="delete-backdrop"></div>
+
+        <div class="delete-content">
+            <div class="delete-icon">
+                <i class="fas fa-trash"></i>
+            </div>
+
+            <img
+                id="delete-video-thumb"
+                class="delete-thumb"
+                src=""
+                alt="Video Thumbnail"
+            >
+
+            <h3 id="delete-video-title">
+                Delete Video?
+            </h3>
+
+            <p id="delete-video-message">
+                This action cannot be undone.
+            </p>
+
+            <div class="delete-actions">
+                <button id="cancel-delete" class="delete-cancel">
+                    Cancel
+                </button>
+
+                <button id="confirm-delete" class="delete-confirm">
+                    Delete Video
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="login-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content upload-content">
+            <button class="modal-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="upload-form-container">
+                <div class="upload-header">
+                    <h2>Welcome Back</h2>
+                    <p>Login to your StreamX account</p>
+                </div>
+                <form id="login-form">
+                    <div class="upload-grid">
+                        <div class="form-group full-width">
+                            <label for="login-email">Email Address</label>
+                            <input type="email" id="login-email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="login-password">Password</label>
+                            <input type="password" id="login-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-login">Cancel</button>
+                        <button type="submit" class="btn-primary">Login</button>
+                    </div>
+                    <p class="auth-footer route-only-auth">
+                        Don't have an account? <a href="/register" id="switch-to-register">Register here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="register-modal" class="modal hidden">
+        <div class="modal-overlay"></div>
+        <div class="modal-content upload-content">
+            <button class="modal-close" data-tooltip="Close"><i class="fas fa-times"></i></button>
+            <div class="upload-form-container">
+                <div class="upload-header">
+                    <h2>Create Account</h2>
+                    <p>Join the StreamX community</p>
+                </div>
+                <form id="register-form">
+                    <div class="upload-grid">
+                        <div class="form-group full-width">
+                            <label for="reg-name">Full Name</label>
+                            <input type="text" id="reg-name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reg-email">Email Address</label>
+                            <input type="email" id="reg-email" placeholder="email@example.com" required>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="reg-password">Password</label>
+                            <input type="password" id="reg-password" placeholder="••••••••" required>
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn-secondary" id="cancel-register">Cancel</button>
+                        <button type="submit" class="btn-primary">Register</button>
+                    </div>
+                    <p class="auth-footer route-only-auth">
+                        Already have an account? <a href="/" id="switch-to-login">Login here</a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+    <script type="module" src="/src/main.js"></script>
+</body>
+</html>

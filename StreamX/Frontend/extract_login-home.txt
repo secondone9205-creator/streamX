@@ -1,0 +1,58 @@
+<body class="content-focus">
+    <!-- Login Home (required before app access) -->
+    <div id="login-home" class="auth-gate">
+        <div class="auth-gate-bg"></div>
+        <div class="auth-gate-card">
+            <div class="auth-gate-brand">
+                <span class="logo-icon"><i class="fas fa-play-circle"></i></span>
+                <h1>Stream<span class="highlight">X</span></h1>
+                <p>Premium video streaming. Sign in to continue.</p>
+            </div>
+            <form id="home-login-form" class="auth-gate-form">
+                <div class="form-group">
+                    <label for="home-login-email">Email Address</label>
+                    <input type="email" id="home-login-email" placeholder="email@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="home-login-password">Password</label>
+                    <input type="password" id="home-login-password" placeholder="••••••••" required autocomplete="current-password">
+                </div>
+                <button type="submit" class="btn-primary auth-gate-submit">
+                    <i class="fas fa-sign-in-alt"></i> Sign In
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Register Page (route-only: /register) -->
+    <div id="register-page" class="auth-gate hidden">
+        <div class="auth-gate-bg"></div>
+        <div class="auth-gate-card">
+            <div class="auth-gate-brand">
+                <span class="logo-icon"><i class="fas fa-play-circle"></i></span>
+                <h1>Create Account</h1>
+                <p>Join StreamX and start watching.</p>
+            </div>
+            <form id="home-register-form" class="auth-gate-form">
+                <div class="form-group">
+                    <label for="home-reg-name">Full Name</label>
+                    <input type="text" id="home-reg-name" placeholder="John Doe" required autocomplete="name">
+                </div>
+                <div class="form-group">
+                    <label for="home-reg-email">Email Address</label>
+                    <input type="email" id="home-reg-email" placeholder="email@example.com" required autocomplete="email">
+                </div>
+                <div class="form-group">
+                    <label for="home-reg-password">Password</label>
+                    <input type="password" id="home-reg-password" placeholder="••••••••" required autocomplete="new-password">
+                </div>
+                <button type="submit" class="btn-primary auth-gate-submit">
+                    <i class="fas fa-user-plus"></i> Create Account
+                </button>
+                <a href="/" class="auth-gate-back-link"><i class="fas fa-arrow-left"></i> Back to Sign In</a>
+            </form>
+        </div>
+    </div>
+
+    <div id="app-shell" class="hidden">
+    <header class="header">
