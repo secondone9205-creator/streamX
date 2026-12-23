@@ -1,7 +1,9 @@
 import bcrypt from 'bcryptjs';
+import crypto from 'crypto';
 import jwt from 'jsonwebtoken';
 import prisma from '../config/db.js';
 import { AUTH_CONFIG } from '../config/auth.js';
+import cacheService from './cacheService.js';
 
 class AuthService {
     async register(email, password, name) {
@@ -29,15 +31,31 @@ class AuthService {
     }
 
     generateToken(userId, role) {
-        return jwt.sign({ userId, role }, AUTH_CONFIG.JWT_SECRET, { expiresIn: AUTH_CONFIG.TOKEN_EXPIRY });
+        return jwt.sign(
+            { userId, role, jti: crypto.randomUUID() },
+            AUTH_CONFIG.JWT_SECRET,
+            { expiresIn: AUTH_CONFIG.TOKEN_EXPIRY }
+        );
     }
 
-    verifyToken(token) {
+    async verifyToken(token) {
         try {
-            return jwt.verify(token, AUTH_CONFIG.JWT_SECRET);
+            const decoded = jwt.verify(token, AUTH_CONFIG.JWT_SECRET);
+            if (decoded.jti && await cacheService.getJson(`auth:revoked:${decoded.jti}`)) {
+                throw new Error('Token has been revoked');
+            }
+            return decoded;
         } catch (error) {
             throw new Error('Invalid or expired token');
         }
+    }
+
+    async revokeToken(token) {
+        const decoded = jwt.verify(token, AUTH_CONFIG.JWT_SECRET);
+        if (!decoded.jti || !decoded.exp) return false;
+
+        const ttlSeconds = Math.max(1, decoded.exp - Math.floor(Date.now() / 1000));
+        return cacheService.set(`auth:revoked:${decoded.jti}`, '1', ttlSeconds);
     }
 }
 

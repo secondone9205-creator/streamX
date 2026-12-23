@@ -8,9 +8,10 @@ export const protect = async (req, res, next) => {
         }
 
         const token = authHeader.split(' ')[1];
-        const decoded = authService.verifyToken(token);
+        const decoded = await authService.verifyToken(token);
 
         req.user = { id: decoded.userId, role: decoded.role };
+        req.token = token;
         next();
     } catch (error) {
         return res.status(401).json({ message: error.message });

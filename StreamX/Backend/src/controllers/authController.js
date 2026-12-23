@@ -1,5 +1,8 @@
 import prisma from '../config/db.js';
 import authService from '../services/authService.js';
+import cacheService from '../services/cacheService.js';
+
+const profileCacheKey = (userId) => `user:profile:${userId}`;
 
 export const register = async (req, res) => {
     try {
@@ -36,14 +39,27 @@ export const login = async (req, res) => {
 
 export const getProfile = async (req, res) => {
     try {
+        const cachedUser = await cacheService.getJson(profileCacheKey(req.user.id));
+        if (cachedUser) return res.json(cachedUser);
+
         const user = await prisma.user.findUnique({
             where: { id: req.user.id },
             select: { id: true, email: true, name: true, role: true },
         });
         if (!user) return res.status(404).json({ message: 'User not found' });
+        await cacheService.setJson(profileCacheKey(req.user.id), user, 300);
         res.json(user);
     } catch (error) {
         console.error(`[Profile Error] ${error.stack}`);
         res.status(500).json({ message: 'Failed to retrieve user profile' });
+    }
+};
+
+export const logout = async (req, res) => {
+    try {
+        const sessionRevoked = await authService.revokeToken(req.token);
+        res.json({ success: true, sessionRevoked });
+    } catch (error) {
+        res.status(401).json({ message: 'Invalid or expired token' });
     }
 };

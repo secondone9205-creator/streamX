@@ -2,6 +2,7 @@ import express from 'express';
 import cors from 'cors';
 import dotenv from 'dotenv';
 import prisma from './src/config/db.js';
+import { connectRedis, disconnectRedis } from './src/config/redis.js';
 import authRoutes from './src/routes/authRoutes.js';
 import videoRoutes from './src/routes/videoRoutes.js';
 import userRoutes from './src/routes/userRoutes.js';
@@ -57,7 +58,10 @@ app.use((err, req, res, next) => {
     res.status(statusCode).json(payload);
 });
 
-app.listen(PORT, () => {
+const startServer = async () => {
+    await connectRedis();
+
+    const server = app.listen(PORT, () => {
     console.log(`🚀 StreamX Backend running on port ${PORT}`);
 }).on('error', (error) => {
     if (error.code === 'EADDRINUSE') {
@@ -74,4 +78,18 @@ app.listen(PORT, () => {
 
     console.error('[Server Error]', error);
     process.exit(1);
-});
+    });
+
+    const shutdown = async () => {
+        server.close(async () => {
+            await disconnectRedis();
+            await prisma.$disconnect();
+            process.exit(0);
+        });
+    };
+
+    process.once('SIGINT', shutdown);
+    process.once('SIGTERM', shutdown);
+};
+
+startServer();

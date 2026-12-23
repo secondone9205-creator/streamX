@@ -235,6 +235,7 @@ class VideoService {
                 title: true,
                 creator: true,
                 category: true,
+                thumbnailUrl: true,
             },
             orderBy: { createdAt: 'desc' },
             take: 100,
@@ -242,7 +243,7 @@ class VideoService {
 
         const seen = new Set();
         const suggestions = [];
-        const pushSuggestion = (type, label, value = label) => {
+        const pushSuggestion = (type, label, value = label, details = {}) => {
             const trimmedLabel = String(label || '').trim();
             const trimmedValue = String(value || '').trim();
             if (!trimmedLabel || !trimmedValue) return;
@@ -252,11 +253,17 @@ class VideoService {
             if (!trimmedValue.toLowerCase().includes(normalizedSearch)) return;
 
             seen.add(key);
-            suggestions.push({ type, label: trimmedLabel, value: trimmedValue });
+            suggestions.push({ type, label: trimmedLabel, value: trimmedValue, ...details });
         };
 
         for (const video of videos) {
-            pushSuggestion('title', video.title);
+            // Search results need a visual preview as well as the title so a
+            // user can identify the exact upload before opening it.
+            pushSuggestion('title', video.title, video.title, {
+                thumbnailUrl: video.thumbnailUrl,
+                creator: video.creator,
+                category: video.category,
+            });
 
             String(video.creator || '')
                 .split(',')
