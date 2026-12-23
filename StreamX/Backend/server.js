@@ -11,14 +11,26 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const allowedOrigins = new Set([
+    'http://localhost:3000',
+    'http://localhost:5173',
+    'https://stream0x.vercel.app',
+    'https://stream-x-nu.vercel.app',
+    ...(process.env.CORS_ORIGINS || '')
+        .split(',')
+        .map(origin => origin.trim())
+        .filter(Boolean),
+]);
 
-// Environment-driven CORS
+// Allow the production frontend from Render configuration while retaining
+// sensible local defaults. Keeping this as a list also supports Vercel preview
+// or custom domains without another code change.
 app.use(cors({
-    origin: [
-        'http://localhost:3000',
-        'http://localhost:5173',
-        'https://stream0x.vercel.app'
-    ],
+    origin: (origin, callback) => {
+        if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+        console.warn(`[CORS] Blocked origin: ${origin}`);
+        return callback(new Error('Origin is not allowed by CORS'));
+    },
     credentials: true
 }));
 
