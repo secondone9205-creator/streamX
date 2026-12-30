@@ -11,6 +11,13 @@ dotenv.config();
 
 const app = express();
 const PORT = process.env.PORT || 5000;
+const normalizeOrigin = (value) => {
+    try {
+        return new URL(value.trim()).origin;
+    } catch {
+        return '';
+    }
+};
 const allowedOrigins = new Set([
     'http://localhost:3000',
     'http://localhost:5173',
@@ -18,21 +25,25 @@ const allowedOrigins = new Set([
     'https://stream-x-nu.vercel.app',
     ...(process.env.CORS_ORIGINS || '')
         .split(',')
-        .map(origin => origin.trim())
+        .map(normalizeOrigin)
         .filter(Boolean),
 ]);
 
-// Allow the production frontend from Render configuration while retaining
-// sensible local defaults. Keeping this as a list also supports Vercel preview
-// or custom domains without another code change.
-app.use(cors({
+const corsOptions = {
     origin: (origin, callback) => {
-        if (!origin || allowedOrigins.has(origin)) return callback(null, true);
+        const normalizedOrigin = origin ? normalizeOrigin(origin) : '';
+        if (!origin || allowedOrigins.has(normalizedOrigin)) return callback(null, true);
         console.warn(`[CORS] Blocked origin: ${origin}`);
         return callback(new Error('Origin is not allowed by CORS'));
     },
-    credentials: true
-}));
+    credentials: true,
+    methods: ['GET', 'HEAD', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Authorization', 'Content-Type'],
+    optionsSuccessStatus: 204,
+};
+
+app.use(cors(corsOptions));
+app.options('*', cors(corsOptions));
 
 app.use(express.json());
 
